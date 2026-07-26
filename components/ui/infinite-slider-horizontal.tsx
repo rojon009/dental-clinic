@@ -1,7 +1,12 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useMotionValue, animate, motion } from "framer-motion";
+import {
+  useMotionValue,
+  animate,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Children,
   cloneElement,
@@ -44,6 +49,24 @@ export function InfiniteSlider({
   const translation = useMotionValue(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [key, setKey] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  // Only animate while on screen. A marquee that keeps running off-screen holds
+  // a large composited layer alive for the whole page; with two strips of
+  // duplicated images that was enough to make Chrome stop painting content
+  // further down the document.
+  const [viewportEl, setViewportEl] = useState<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (!viewportEl) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "150px 0px" },
+    );
+    io.observe(viewportEl);
+    return () => io.disconnect();
+  }, [viewportEl]);
 
   useEffect(() => {
     let controls: { stop: () => void } | undefined;
@@ -52,7 +75,7 @@ export function InfiniteSlider({
     const from = reverse ? -contentSize / 2 : 0;
     const to = reverse ? 0 : -contentSize / 2;
 
-    if (size <= 0) return;
+    if (size <= 0 || !inView || reduceMotion) return;
 
     if (isTransitioning) {
       controls = animate(translation, [translation.get(), to], {
@@ -88,6 +111,8 @@ export function InfiniteSlider({
     isTransitioning,
     direction,
     reverse,
+    inView,
+    reduceMotion,
   ]);
 
   const hoverProps = durationOnHover
@@ -104,7 +129,7 @@ export function InfiniteSlider({
     : {};
 
   return (
-    <div className={cn("overflow-hidden", className)}>
+    <div ref={setViewportEl} className={cn("overflow-hidden", className)}>
       <motion.div
         ref={ref}
         className="flex w-max"

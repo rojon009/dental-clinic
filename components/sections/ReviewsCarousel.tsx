@@ -91,7 +91,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
             <button
               type="button"
               aria-label="Previous review"
-              className="absolute left-0 top-1/2 z-10 flex size-9 sm:size-10 -translate-y-1/2 items-center justify-center rounded-full glass-panel-strong text-white transition-colors hover:border-primary/45 hover:text-primary"
+              className="absolute left-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-primary shadow-[0_6px_20px_-6px_rgba(30,65,66,0.35)] ring-1 ring-line transition-colors hover:bg-amber"
               onClick={() => handleManual(() => go(-1))}
             >
               <ChevronLeft className="size-5" strokeWidth={2} />
@@ -99,7 +99,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
             <button
               type="button"
               aria-label="Next review"
-              className="absolute right-0 top-1/2 z-10 flex size-9 sm:size-10 -translate-y-1/2 items-center justify-center rounded-full glass-panel-strong text-white transition-colors hover:border-primary/45 hover:text-primary"
+              className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-primary shadow-[0_6px_20px_-6px_rgba(30,65,66,0.35)] ring-1 ring-line transition-colors hover:bg-amber"
               onClick={() => handleManual(() => go(1))}
             >
               <ChevronRight className="size-5" strokeWidth={2} />
@@ -140,8 +140,8 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
               aria-current={i === safeIndex}
               className={`h-2 rounded-full transition-all duration-300 ${
                 i === safeIndex
-                  ? "w-8 bg-primary"
-                  : "w-2 bg-white/25 hover:bg-white/45"
+                  ? "w-8 bg-accent"
+                  : "w-2 bg-line hover:bg-faint"
               }`}
               onClick={() => handleManual(() => goTo(i))}
             />

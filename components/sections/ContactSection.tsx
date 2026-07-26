@@ -1,11 +1,10 @@
-import Image from "next/image";
 import {
-  Camera,
-  Globe,
   Mail,
   MapPin,
+  MessageCircle,
+  Navigation,
   Phone,
-  PlayCircle,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,11 +17,10 @@ import {
 import { contact } from "@/lib/content";
 import { whatsappConversationUrl } from "@/lib/whatsappHref";
 
-const socialLinks: { Icon: LucideIcon; href: string; label: string }[] = [
-  { Icon: Globe, href: "#", label: "Website" },
-  { Icon: Camera, href: "#", label: "Social" },
-  { Icon: PlayCircle, href: "#", label: "Video" },
-];
+/** Keyless Google Maps embed — no API key, no billing account. */
+const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(
+  contact.address,
+)}&output=embed`;
 
 function contactLinks(c: typeof contact) {
   const whatsapp = whatsappConversationUrl(c.whatsappPrefillMessage);
@@ -55,19 +53,20 @@ export function ContactSection() {
 
   return (
     <section
-      className="glass-section-deep py-24 overflow-hidden"
+      className="band-tint py-24 overflow-hidden"
       id="contact"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <div className="space-y-12">
             <FadeUp className="space-y-4">
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter">
-                Book your <span className="text-primary">visit</span>
+              <h2 className="squiggle text-4xl md:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-ink">
+                Book an <span className="text-accent">appointment</span>
               </h2>
-              <p className="text-white/50 text-sm max-w-sm">
-                Free consults, second opinions, and emergency triage—message us on
-                WhatsApp for the fastest reply, or call during clinic hours.
+              <p className="text-body text-sm max-w-sm">
+                Call for the fastest response, or message on WhatsApp with your
+                pet&apos;s species, age and symptoms. Walk-ins welcome during
+                clinic hours.
               </p>
             </FadeUp>
             <Stagger className="space-y-8">
@@ -84,7 +83,16 @@ export function ContactSection() {
               <StaggerChild>
                 <ContactRow
                   Icon={Phone}
-                  label="Phone"
+                  label="Call us"
+                  value={`${contact.phone} · ${contact.phoneAlt}`}
+                  href={`tel:${contact.phone}`}
+                  linkLabel={`Call ${contact.phone}`}
+                />
+              </StaggerChild>
+              <StaggerChild>
+                <ContactRow
+                  Icon={MessageCircle}
+                  label="WhatsApp"
                   value={contact.phone}
                   href={whatsapp}
                   external
@@ -105,32 +113,37 @@ export function ContactSection() {
                 />
               </StaggerChild>
             </Stagger>
-            <FadeUp className="flex gap-4" delay={0.08}>
-              {socialLinks.map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  className="group w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:border-primary/40 hover:bg-primary/15 transition-all"
-                  href={href}
-                  aria-label={label}
-                >
-                  <Icon
-                    className="size-[18px] text-white/75 group-hover:text-primary-foreground transition-colors"
-                    strokeWidth={2}
-                  />
-                </a>
-              ))}
+            <FadeUp className="flex flex-wrap gap-3" delay={0.08}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-xs font-black uppercase tracking-widest text-primary-foreground transition-all hover:bg-accent"
+                href={contact.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Users className="size-4" strokeWidth={2} aria-hidden />
+                Facebook page
+              </a>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-xs font-black uppercase tracking-widest text-primary-foreground transition-all hover:bg-accent"
+                href={maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Navigation className="size-4" strokeWidth={2} aria-hidden />
+                Get directions
+              </a>
             </FadeUp>
           </div>
           <SideFade className="relative w-full" delay={0.06}>
-            <div className="relative h-[300px] sm:h-[340px] lg:h-[420px] overflow-hidden rounded-2xl glass-panel-strong shadow-2xl">
-              <Image
-                alt={contact.clinicImageAlt}
-                className="object-cover opacity-90"
-                src={contact.clinicImageSrc}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+            <div className="relative h-[300px] overflow-hidden rounded-3xl border border-line shadow-[0_20px_48px_-20px_rgba(30,65,66,0.35)] sm:h-[340px] lg:h-[520px]">
+              <iframe
+                title={`Map to ${contact.address}`}
+                src={mapEmbedSrc}
+                className="absolute inset-0 size-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background-dark/50 to-transparent pointer-events-none" />
             </div>
           </SideFade>
         </div>
@@ -156,14 +169,14 @@ function ContactRow({
 }) {
   const inner = (
     <>
-      <div className="w-12 h-12 rounded-lg glass-panel flex items-center justify-center group-hover:border-primary/50 transition-colors shrink-0">
+      <div className="w-12 h-12 rounded-2xl bg-sage flex items-center justify-center transition-colors group-hover:bg-amber shrink-0">
         <Icon className="text-primary size-5" strokeWidth={2} />
       </div>
       <div className="min-w-0">
-        <h4 className="text-xs font-black uppercase tracking-[0.2em] text-white/40">
+        <h4 className="text-xs font-black uppercase tracking-[0.2em] text-faint">
           {label}
         </h4>
-        <p className="text-sm font-bold wrap-break-word group-hover:text-primary transition-colors">
+        <p className="text-sm font-bold text-ink wrap-break-word group-hover:text-accent transition-colors">
           {value}
         </p>
       </div>
@@ -175,7 +188,7 @@ function ContactRow({
       <a
         href={href}
         aria-label={linkLabel ?? `${label}: ${value}`}
-        className="flex items-center gap-6 group rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-dark"
+        className="flex items-center gap-6 group rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
       >

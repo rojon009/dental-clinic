@@ -1,14 +1,16 @@
 export const site = {
-  practiceName: "Radiant Smile Dental",
-  tagline: "Confidence starts with a healthy smile.",
+  practiceName: "Dr. Anawar's Pet Care",
+  tagline: "Compassionate care for every paw.",
   city: "Dhaka",
+  established: 2021,
 } as const;
 
 export const navLinks = [
-  { href: "#facilities", label: "Services" },
-  { href: "#schedule", label: "Hours" },
-  { href: "#professionals", label: "Team" },
-  { href: "#membership", label: "Care plans" },
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#hours", label: "Hours" },
+  { href: "#doctors", label: "Doctors" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#reviews", label: "Reviews" },
   { href: "#gallery", label: "Gallery" },
   { href: "#contact", label: "Contact" },
@@ -17,15 +19,23 @@ export const navLinks = [
 const u = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
 
+// ponytail: Unsplash placeholders — swap the ids in this file when client photos land.
 export const hero = {
-  patientAvatars: [
-    u("photo-1551601651-2a8555f1a136"),
-    u("photo-1522337360788-8b13dee7a37e"),
-    u("photo-1472099645785-5658abf4ff4e"),
+  ownerAvatars: [
+    u("photo-1632498301446-5f78baad40d0"),
+    u("photo-1522276498395-f4f68f7f8454"),
+    u("photo-1594283255808-ee728c775ba6"),
   ],
+  socialProof: "30,000+ pets treated · BVC-registered vets",
 };
 
-export type FacilityIconKey = "sparkles" | "shield" | "stethoscope" | "smile";
+export type FacilityIconKey =
+  | "stethoscope"
+  | "syringe"
+  | "scissors"
+  | "microscope"
+  | "siren"
+  | "bath";
 
 export const facilities: {
   title: string;
@@ -34,33 +44,87 @@ export const facilities: {
   description: string;
 }[] = [
   {
-    title: "Digital dentistry",
-    icon: "sparkles",
-    imageSrc: u("photo-1606811841689-23dfddce3e95"),
-    description:
-      "Intra-oral scans, precision diagnostics, and treatment plans you can actually understand.",
-  },
-  {
-    title: "Gentle hygiene & prevention",
-    icon: "smile",
-    imageSrc: u("photo-1629909613654-28e377c37b09"),
-    description:
-      "Thorough cleanings, fluoride guidance, and habits that keep problems small—before they hurt.",
-  },
-  {
-    title: "Restorative & implants",
+    title: "Medical consultation",
     icon: "stethoscope",
-    imageSrc: u("photo-1771442873035-474765b40ac6"),
+    imageSrc: u("photo-1770836037289-e00e5f351d11"),
     description:
-      "Fillings, crowns, bridges, and implants placed with comfort-first protocols and clear timelines.",
+      "Complete health exam and accurate diagnosis for dogs, cats, birds and rabbits. From ৳400 for stray and rescue animals.",
   },
   {
-    title: "Sterile, calm suites",
-    icon: "shield",
-    imageSrc: u("photo-1572177215152-32f247303126"),
+    title: "Vaccination",
+    icon: "syringe",
+    imageSrc: u("photo-1770836037275-38b44e4b101f"),
     description:
-      "Hospital-grade sterilization, noise-aware care, and sedation options when you need extra ease.",
+      "Core and booster shots for dogs and cats against rabies, distemper, parvo and more. Deworming and tick-flea control too.",
   },
+  {
+    title: "Surgery",
+    icon: "scissors",
+    imageSrc: u("photo-1725859189289-a48cca8ad6af"),
+    description:
+      "Soft tissue, neutering, spaying, caesarean, orthopaedic and emergency procedures by a consultant surgeon.",
+  },
+  {
+    title: "Laboratory diagnostics",
+    icon: "microscope",
+    imageSrc: u("photo-1639772823907-a716be4bdecc"),
+    description:
+      "Blood chemistry, urine analysis, faecal exam, microscopy and rapid kit tests — results explained in plain language.",
+  },
+  {
+    title: "Emergency care",
+    icon: "siren",
+    imageSrc: u("photo-1725409796872-8b41e8eca929"),
+    description:
+      "Immediate attention for trauma, poisoning and breathing distress. Oxygen support and nebulization on site.",
+  },
+  {
+    title: "Grooming & wellness",
+    icon: "bath",
+    imageSrc: u("photo-1719464454959-9cf304ef4774"),
+    description:
+      "Trimming, medicated baths, ear cleaning and nail trimming — plus nutrition planning and travel health certificates.",
+  },
+];
+
+export const about = {
+  eyebrow: "Since 2021 in Nikunja",
+  heading: "Medical expertise,",
+  headingAccent: "genuine compassion",
+  body: "Dr. Anawar's Pet Care combines medical expertise with genuine compassion to deliver exceptional veterinary care. The clinic is equipped with modern diagnostic facilities and follows evidence-based treatment protocols for the best possible outcome for every patient.",
+  mission:
+    "To improve the health and quality of life of pets through professional, ethical and compassionate veterinary care.",
+  values: [
+    "Compassion",
+    "Integrity",
+    "Professionalism",
+    "Excellence",
+    "Continuous learning",
+    "Animal welfare",
+  ],
+};
+
+export const stats: { value: string; label: string }[] = [
+  { value: "30,000+", label: "Pets treated" },
+  { value: "5", label: "Years serving Dhaka" },
+  { value: "22", label: "Years combined experience" },
+  { value: "2", label: "BVC-registered vets" },
+];
+
+export const petsTreated: { name: string; imageSrc: string }[] = [
+  { name: "Dogs", imageSrc: u("photo-1534361960057-19889db9621e") },
+  { name: "Cats", imageSrc: u("photo-1728013274420-ed02b1f58887") },
+  { name: "Birds", imageSrc: u("photo-1458410489211-ba19aa2f2902") },
+  { name: "Rabbits", imageSrc: u("photo-1718211766162-e5d2413d88d6") },
+];
+
+export const whyChooseUs: string[] = [
+  "Experienced, BVC-registered veterinarians",
+  "Modern diagnostic equipment on site",
+  "Transparent, affordable pricing",
+  "Caring staff who handle anxious pets gently",
+  "Clean, disinfected treatment rooms",
+  "Trusted by thousands of Dhaka pet owners",
 ];
 
 export type ScheduleSlotType = "standard" | "featured";
@@ -72,49 +136,54 @@ export type ScheduleSlot = {
   detail: string;
 };
 
-export const scheduleWeekday: {
+export const scheduleRegular: {
   title: string;
   subtitle: string;
   slots: ScheduleSlot[];
 } = {
-  title: "Saturday – Thursday",
+  title: "Saturday – Monday · Wednesday – Thursday",
   subtitle:
-    "Same-day emergencies during open hours. Call or WhatsApp—we’ll fit you in when you need us most.",
+    "Two sittings a day. Walk-ins welcome, but a call or WhatsApp ahead means no waiting with a stressed pet.",
   slots: [
     {
-      timeLabel: "9:00 AM – 1:00 PM",
+      timeLabel: "11:30 AM – 2:30 PM",
       type: "standard",
       detail:
-        "Check-ups, hygiene, treatment starts · Dentist + hygienist on duty",
+        "Morning sitting · Consultation, vaccination, lab sampling and follow-ups",
     },
     {
-      timeLabel: "2:00 PM – 5:30 PM",
+      timeLabel: "3:30 PM – 9:30 PM",
       type: "featured",
       detail:
-        "Family block · Kids welcome · Extra time for anxious patients & first visits",
-    },
-    {
-      timeLabel: "6:00 PM – 9:00 PM",
-      type: "standard",
-      detail:
-        "Evening appointments for busy professionals · Limited chairs—book ahead",
+        "Evening sitting · Longest block — surgery slots, grooming and after-work visits",
     },
   ],
 };
 
-export const scheduleFriday: {
+export const scheduleLimited: {
   title: string;
   subtitle: string;
   slots: ScheduleSlot[];
 } = {
-  title: "Friday",
-  subtitle: "Short day focused on consults, hygiene touch-ups, and follow-ups.",
+  title: "Friday & Tuesday",
+  subtitle:
+    "Shorter Friday hours, and Tuesday is reserved for emergencies and pre-booked cases only.",
   slots: [
     {
-      timeLabel: "10:00 AM – 4:00 PM",
+      timeLabel: "Friday · 11:00 AM – 1:00 PM",
       type: "standard",
+      detail: "Morning sitting · Consultation and vaccination",
+    },
+    {
+      timeLabel: "Friday · 3:30 PM – 9:30 PM",
+      type: "standard",
+      detail: "Evening sitting · Full service, same as regular days",
+    },
+    {
+      timeLabel: "Tuesday · Emergency only",
+      type: "featured",
       detail:
-        "Open for scheduled visits · Call before noon for same-day concerns",
+        "Emergencies and advance appointments · Call first, we will open for you",
     },
   ],
 };
@@ -128,62 +197,31 @@ export const professionals: {
   imageAlt: string;
 }[] = [
   {
-    name: "Dr. Farhana Rahman",
-    designation: "Lead Dentist · Cosmetic & restorative",
+    name: "Dr. Md. Anawar Hossain",
+    designation: "DVM, MPH · Small animal consultant & surgeon",
     experience:
-      "14+ years helping patients rebuild worn teeth and love their smiles again—clear options, zero pressure.",
-    expertise: ["Smile makeovers", "Crowns & veneers", "Full-mouth rehab"],
-    imageSrc: u("photo-1559839734-2b71ea197ec2"),
-    imageAlt: "Dr. Farhana Rahman, lead dentist at Radiant Smile Dental",
+      "12 years of compassionate, evidence-based care for companion animals — accurate diagnosis, personalised treatment, and surgery you can trust. BVC Reg. No. 4375.",
+    expertise: ["Small animal medicine", "Soft tissue surgery", "Preventive care"],
+    imageSrc: u("photo-1645066928295-2506defde470"),
+    imageAlt: "Dr. Md. Anawar Hossain, small animal consultant and surgeon",
   },
   {
-    name: "Dr. Arif Chowdhury",
-    designation: "Oral surgeon · Implants",
+    name: "Dr. Md. Ahsanul Kabir",
+    designation: "DVM · Small animal consultant & surgeon",
     experience:
-      "11+ years placing implants and handling extractions with IV sedation coordination when needed.",
-    expertise: ["Dental implants", "Wisdom teeth", "Bone graft planning"],
-    imageSrc: u("photo-1622253692010-333f2da6031d"),
-    imageAlt: "Dr. Arif Chowdhury, implant and oral surgery specialist",
-  },
-  {
-    name: "Nadia Islam, RDH",
-    designation: "Registered dental hygienist",
-    experience:
-      "9+ years specializing in gentle deep cleanings, gum health coaching, and stain control that lasts.",
-    expertise: ["Gum therapy", "Air polishing", "Sensitivity care"],
-    imageSrc: u("photo-1594824476967-48c8b964273f"),
-    imageAlt: "Nadia Islam, registered dental hygienist",
-  },
-  {
-    name: "Dr. Samina Kabir",
-    designation: "Family & pediatric dentistry",
-    experience:
-      "8+ years making kids and first-timers comfortable—parents trust her patience and predictable visits.",
-    expertise: [
-      "Kids’ dentistry",
-      "Preventive sealants",
-      "Early ortho screening",
-    ],
-    imageSrc: u("photo-1573496359142-b8d87734a5a2"),
-    imageAlt: "Dr. Samina Kabir, family dentist",
-  },
-  {
-    name: "Rafi Ahmed, CDA",
-    designation: "Clinical care coordinator",
-    experience:
-      "Coordinates sedation visits, insurance questions, and financing so billing never blocks your care.",
-    expertise: ["Treatment planning", "Insurance help", "Same-day scheduling"],
-    imageSrc: hero.patientAvatars[2],
-    imageAlt: "Rafi Ahmed, clinical care coordinator",
+      "10 years in small animal medicine and surgery, committed to compassionate, high-quality care for every patient that comes through the door. BVC Reg. No. 4673.",
+    expertise: ["Small animal medicine", "Surgery", "Emergency care"],
+    imageSrc: u("photo-1678940805950-73f2127f9d4e"),
+    imageAlt: "Dr. Md. Ahsanul Kabir, small animal consultant and surgeon",
   },
 ];
 
 export type HeroBadgeIcon =
-  | "zap"
-  | "sparkles"
-  | "shield"
   | "stethoscope"
-  | "smile";
+  | "syringe"
+  | "siren"
+  | "scissors"
+  | "pawPrint";
 
 export type HeroSlide = {
   src: string;
@@ -203,65 +241,69 @@ export type HeroSlide = {
 
 export const heroSlides: HeroSlide[] = [
   {
-    src: u("photo-1581939511501-4ec557ff0957"),
-    alt: "Modern dental treatment suite with comfortable chair and lighting",
-    badgeIcon: "zap",
-    badge: "Same-week appointments",
-    line1: "Your best smile,",
-    highlight: "without",
-    line2Suffix: " the stress",
-    description:
-      "Honest exams, gentle hands, and a team that explains every option—including what can wait. Book a free consult and leave with a clear plan.",
-    ctaLabel: "Book free consult",
-    ctaHref: "#contact",
-  },
-  {
-    src: facilities[0].imageSrc,
-    alt: `${facilities[0].title} — Radiant Smile Dental`,
-    badgeIcon: "sparkles",
-    badge: "Digital smile design",
-    line1: "Look natural.",
-    highlight: "Feel",
-    line2Suffix: " amazing.",
-    description: facilities[0].description,
-    ctaLabel: "See services",
-    ctaHref: "#facilities",
-  },
-  {
-    src: facilities[1].imageSrc,
-    alt: `${facilities[1].title} — Radiant Smile Dental`,
-    badgeIcon: "smile",
-    badge: "Comfort-first care",
-    line1: "We slow down",
-    highlight: "when",
-    line2Suffix: " you need us to",
-    description: facilities[1].description,
-    ctaLabel: "View hours",
-    ctaHref: "#schedule",
-  },
-  {
-    src: facilities[2].imageSrc,
-    alt: `${facilities[2].title} — Radiant Smile Dental`,
+    src: u("photo-1770836037289-e00e5f351d11"),
+    alt: "Veterinarian examining a dog on a clinic examination table",
     badgeIcon: "stethoscope",
-    badge: "Restorative experts",
-    line1: "Fix pain.",
-    highlight: "Rebuild",
-    line2Suffix: " confidence.",
-    description: facilities[2].description,
-    ctaLabel: "Meet the team",
-    ctaHref: "#professionals",
+    badge: "Open 6 days a week",
+    line1: "Professional",
+    highlight: "vet care",
+    line2Suffix: " you can trust",
+    description:
+      "Compassionate, modern and affordable healthcare for dogs, cats, birds and rabbits in Nikunja, Khilkhet and nearby Dhaka.",
+    ctaLabel: "Call now",
+    ctaHref: "tel:+8801723256771",
   },
   {
-    src: facilities[3].imageSrc,
-    alt: `${facilities[3].title} — Radiant Smile Dental`,
-    badgeIcon: "shield",
-    badge: "Safety you can see",
-    line1: "Clean.",
-    highlight: "Calm.",
-    line2Suffix: " In control.",
-    description: facilities[3].description,
-    ctaLabel: "Explore the clinic",
-    ctaHref: "#gallery",
+    src: u("photo-1770836037275-38b44e4b101f"),
+    alt: "Veterinarian giving a vaccination injection to a small dog",
+    badgeIcon: "syringe",
+    badge: "Vaccination & deworming",
+    line1: "Prevention",
+    highlight: "beats",
+    line2Suffix: " treatment",
+    description:
+      "Core shots, boosters, deworming and tick-flea control from ৳300 — with a reminder schedule so you never miss a dose.",
+    ctaLabel: "See services",
+    ctaHref: "#services",
+  },
+  {
+    src: u("photo-1725409796872-8b41e8eca929"),
+    alt: "Veterinarian gently examining a white kitten",
+    badgeIcon: "siren",
+    badge: "Emergency support",
+    line1: "Something's",
+    highlight: "wrong?",
+    line2Suffix: " Call us.",
+    description:
+      "Trauma, poisoning, breathing distress — we triage immediately, with oxygen support and nebulization on site.",
+    ctaLabel: "Call the emergency line",
+    ctaHref: "tel:+8801723256771",
+  },
+  {
+    src: u("photo-1725859189289-a48cca8ad6af"),
+    alt: "Cat resting on a clean blanket while recovering after surgery",
+    badgeIcon: "scissors",
+    badge: "Consultant surgeon",
+    line1: "Surgery,",
+    highlight: "priced",
+    line2Suffix: " up front",
+    description:
+      "Neutering, spaying, caesarean, orthopaedic and tumour surgery — with the price range explained before you consent.",
+    ctaLabel: "View pricing",
+    ctaHref: "#pricing",
+  },
+  {
+    src: u("photo-1632498301446-5f78baad40d0"),
+    alt: "Pet owner hugging her dog after a clinic visit",
+    badgeIcon: "pawPrint",
+    badge: "30,000+ pets treated",
+    line1: "Your pet is",
+    highlight: "family.",
+    line2Suffix: " We treat them that way.",
+    description:
+      "Five years in Nikunja, two BVC-registered veterinarians, and a clinic built to keep anxious animals calm.",
+    ctaLabel: "Meet the doctors",
+    ctaHref: "#doctors",
   },
 ];
 
@@ -269,51 +311,58 @@ export type PlanVariant = "default" | "featured" | "pro";
 
 export type PlanFeature = { text: string; included: boolean };
 
-export const membershipPlans: {
+/** Service price groups — indicative ranges, final quote after examination. */
+export const pricingPlans: {
   name: string;
   price: string;
+  unit: string;
   variant: PlanVariant;
   badge?: string;
   features: PlanFeature[];
   cta: string;
 }[] = [
   {
-    name: "Essential care",
-    price: "990",
+    name: "Consultation & prevention",
+    price: "400–600",
+    unit: "/ visit",
     variant: "default",
     features: [
-      { text: "2 hygiene visits / year", included: true },
-      { text: "2 dentist exams + X-rays", included: true },
-      { text: "15% off basic treatment", included: true },
-      { text: "Emergency exam included", included: false },
+      { text: "Dog & cat consultation — ৳600", included: true },
+      { text: "Rabbit & bird consultation — ৳500", included: true },
+      { text: "Stray / rescue consultation — ৳400", included: true },
+      { text: "Deworming — ৳300", included: true },
+      { text: "Vaccination — ৳500–2,000", included: true },
     ],
-    cta: "Start essential",
+    cta: "Book a consultation",
   },
   {
-    name: "Complete smile",
-    price: "1490",
+    name: "Diagnostics & emergency",
+    price: "200–1,500",
+    unit: "/ service",
     variant: "featured",
-    badge: "Best value",
+    badge: "Most requested",
     features: [
-      { text: "Everything in Essential", included: true },
-      { text: "1 emergency exam / year", included: true },
-      { text: "Priority booking windows", included: true },
-      { text: "20% off whitening", included: true },
-      { text: "Cosmetic consult credit", included: true },
+      { text: "Faecal exam — ৳300", included: true },
+      { text: "Microscopy — ৳200–500", included: true },
+      { text: "Rapid kit test — ৳500–1,000", included: true },
+      { text: "Emergency support — ৳1,500", included: true },
+      { text: "Oxygen (30 min) / nebulization — ৳300", included: true },
     ],
-    cta: "Choose complete",
+    cta: "Ask about a test",
   },
   {
-    name: "Total care+",
-    price: "2190",
+    name: "Surgery & grooming",
+    price: "1,500+",
+    unit: "/ procedure",
     variant: "pro",
     features: [
-      { text: "Everything in Complete", included: true },
-      { text: "3 hygiene visits / year", included: true },
-      { text: "1 small filling / year*", included: true },
-      { text: "Dedicated care coordinator", included: true },
+      { text: "Neuter — ৳1,800–3,000", included: true },
+      { text: "Spay — ৳3,000–5,000", included: true },
+      { text: "Caesarean — ৳5,000–9,000", included: true },
+      { text: "Grooming & medicated bath — ৳300–3,000", included: true },
+      { text: "Health certificate — ৳1,000–2,500", included: true },
     ],
-    cta: "Go all-in",
+    cta: "Get a surgery quote",
   },
 ];
 
@@ -325,96 +374,171 @@ export const reviews: {
   rating: number;
 }[] = [
   {
-    name: "Sabbir Hossain",
-    tenure: "Patient since 2023",
-    imageSrc: hero.patientAvatars[2],
+    name: "Tanvir Rahman",
+    tenure: "Dog owner · Khilkhet",
+    imageSrc: hero.ownerAvatars[1],
     rating: 5,
     quote:
-      "I avoided dentists for years. They didn’t judge—they numbed me properly, paused when I needed a break, and the bill matched what they quoted. Huge relief.",
+      "My Labrador came in limping at 8pm and Dr. Anawar stayed past closing to X-ray and splint him. The bill was exactly what he quoted before starting. That kind of honesty is rare.",
   },
   {
-    name: "Ayesha Khan",
-    tenure: "Invisalign patient",
-    imageSrc: hero.patientAvatars[1],
+    name: "Nusrat Jahan",
+    tenure: "Cat owner · Nikunja-2",
+    imageSrc: hero.ownerAvatars[0],
     rating: 5,
     quote:
-      "Everything is digital and easy to follow. I got a timeline, reminders on WhatsApp, and my smile still looks like me—just straighter.",
+      "My cat panics at every clinic. Here they dimmed the lights, let her settle in the carrier first, and did the whole vaccination without a single scratch. We have not gone anywhere else since.",
   },
   {
-    name: "Imran Mahmud",
-    tenure: "Implant & crown",
-    imageSrc: hero.patientAvatars[0],
+    name: "Shakil Ahmed",
+    tenure: "Spay surgery · Bashundhara",
+    imageSrc: hero.ownerAvatars[2],
     rating: 5,
     quote:
-      "Professional from the first call. The implant process was explained step by step, and the follow-up calls after surgery were a nice touch.",
+      "Spaying was explained step by step — the risks, the recovery, the cost range. They called twice after the surgery to check on her. Professional from start to finish.",
   },
   {
-    name: "Rupa Das",
-    tenure: "Family of four",
-    imageSrc: hero.patientAvatars[0],
+    name: "Farzana Akter",
+    tenure: "Rescue & rabbit owner · Uttara",
+    imageSrc: hero.ownerAvatars[1],
     rating: 5,
     quote:
-      "Kids actually ask when we’re going back. The evening hours saved us—no missing school or work for cleanings.",
+      "I bring in strays I find on the road and they charge the rescue rate without any fuss. My own rabbit is treated here too. Genuinely good people who care about animals.",
+  },
+];
+
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "Do I need an appointment?",
+    answer:
+      "Walk-ins are welcome during clinic hours, but calling or messaging on WhatsApp first means less waiting with a stressed pet. A typical appointment runs 20–30 minutes. Tuesday is by advance appointment or emergency only.",
+  },
+  {
+    question: "What vaccinations does my pet need?",
+    answer:
+      "Dogs and cats need core shots against rabies and common infectious diseases, followed by annual boosters. The exact schedule depends on your pet's age, species and vaccination history — bring any previous record and we will map out the plan at the first visit.",
+  },
+  {
+    question: "Do you treat emergencies?",
+    answer:
+      "Yes. Emergency cases are prioritised during clinic hours, and we take emergency and advance-booked appointments on Tuesday when the clinic is otherwise closed. Call ahead so the team is ready when you arrive. Oxygen support and nebulization are available on site.",
+  },
+  {
+    question: "Which animals do you treat?",
+    answer:
+      "Dogs, cats, birds and rabbits. Consultation is ৳600 for dogs and cats, ৳500 for rabbits and birds, and ৳400 for strays and rescues.",
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer:
+      "Cash at the clinic, plus the common mobile financial services used in Dhaka. Ask the front desk when you book if you need to confirm a specific method.",
+  },
+  {
+    question: "Do you offer online consultation?",
+    answer:
+      "Yes, for follow-up cases. If your pet has already been seen at the clinic, you can send an update over WhatsApp and the doctor will advise on the next step.",
   },
 ];
 
 export const galleryImages: { src: string; alt: string }[] = [
   {
-    src: u("photo-1606811841689-23dfddce3e95"),
-    alt: "Spacious treatment room with modern dental chair and lighting",
+    src: u("photo-1700665537604-412e89a285c3"),
+    alt: "Pet owners with their dog during a consultation at the clinic",
   },
   {
-    src: u("photo-1629909613654-28e377c37b09"),
-    alt: "Hygienist preparing instruments with patient comfort in mind",
+    src: u("photo-1770836037793-95bdbf190f71"),
+    alt: "Veterinarian examining a dachshund on the treatment table",
   },
   {
-    src: u("photo-1598256989800-fe5f95da9787"),
-    alt: "Dental chair and sterile clinical workspace in a modern office",
+    src: u("photo-1733783506192-653df6185a7d"),
+    alt: "White cat being examined by a veterinarian",
   },
   {
-    src: u("photo-1612349316228-5942a9b489c2"),
-    alt: "Clinician reviewing care with a patient in a bright exam room",
+    src: u("photo-1611173622933-91942d394b04"),
+    alt: "Freshly groomed Pomeranian wrapped in a towel",
   },
   {
-    src: u("photo-1576091160550-2173dba999ef"),
-    alt: "Bright, minimal reception and waiting area",
+    src: u("photo-1733783489145-f3d3ee7a9ccf"),
+    alt: "Owner calming a white cat before treatment",
   },
   {
-    src: u("photo-1579684385127-1ef15d508118"),
-    alt: "Close-up of healthy smile after preventive care",
+    src: u("photo-1628009368231-7bb7cfcb0def"),
+    alt: "Clinic staff holding a tabby cat during a wellness check",
   },
   {
-    src: u("photo-1490645935967-10de6ba17061"),
-    alt: "Reception desk with friendly staff welcoming patients",
+    src: u("photo-1770836037816-4445dbd449fd"),
+    alt: "Veterinarian checking a dog's teeth during a dental exam",
   },
   {
-    src: u("photo-1631217868264-e5b90bb7e133"),
-    alt: "Close-up of dental imaging and treatment planning at the chairside",
+    src: u("photo-1700665537650-1bf37979aae0"),
+    alt: "Veterinarian holding a small dog in the treatment room",
   },
   {
-    src: u("photo-1538108149393-fbbd81895907"),
-    alt: "Hospital and clinical interior—clean corridors and modern medical facility",
+    src: u("photo-1596272875729-ed2ff7d6d9c5"),
+    alt: "Silver tabby cat held gently before its check-up",
   },
   {
-    src: u("photo-1551601651-2a8555f1a136"),
-    alt: "Patient smiling confidently after cosmetic treatment",
+    src: u("photo-1547955326-921fec152788"),
+    alt: "Happy puppy after a healthy check-up",
   },
 ];
 
-export const galleryMosaicCount = 6;
-
 export const contact = {
-  address: "House: 1/B, Road: 14, Nikunja:2, Dhaka 1229",
-  phone: "+8801797764296",
-  email: "rojon038@gmail.com",
-  googleMapsUrl: "https://maps.app.goo.gl/zw8ibF4MLJuao4qm6",
-  whatsappPrefillMessage: `Hi ${site.practiceName} — I’d like to book a free consult (or discuss pain/anxiety). Please share your next available slot. Thanks!`,
-  emailSubject: "Appointment / consult request — Radiant Smile Dental",
+  address: "House 11 (Ground Floor), Road 04, Nikunja-2, Khilkhet, Dhaka-1229",
+  /** Primary line, also the WhatsApp number. */
+  phone: "+8801723256771",
+  phoneAlt: "+8801312461122",
+  email: "dapetcarebd@gmail.com",
+  googleMapsUrl: "https://maps.app.goo.gl/PWCAA4vXQXM5Fwir7",
+  facebookUrl: "https://www.facebook.com/DrAnawarsPetCare/",
+  whatsappPrefillMessage: `Hi ${site.practiceName} — I'd like to book an appointment for my pet. Please share your next available slot. Thanks!`,
+  emailSubject: "Appointment request — Dr. Anawar's Pet Care",
   emailBody: `Hi,
 
-I'd like to schedule a visit or free consultation. Please confirm availability and anything I should bring.
+I'd like to book an appointment for my pet. Please confirm availability and anything I should bring.
+
+Pet type / age:
+Concern:
 
 Thank you!`,
-  clinicImageSrc: u("photo-1576091160399-112ba8d25d1d"),
-  clinicImageAlt: "Welcoming reception area at Radiant Smile Dental in Dhaka",
 };
+
+export const seo = {
+  title: `${site.practiceName} | Best Veterinary Clinic in Dhaka`,
+  description:
+    "Dr. Anawar's Pet Care provides professional veterinary consultation, vaccination, surgery, diagnostics and emergency pet care in Nikunja, Khilkhet and nearby areas of Dhaka.",
+  keywords: [
+    "Best Pet Clinic in Dhaka",
+    "Veterinary Clinic in Nikunja",
+    "Vet Near Khilkhet",
+    "Cat Doctor Dhaka",
+    "Pet Vaccination Dhaka",
+    "Pet Surgery Dhaka",
+    "Emergency Vet Dhaka",
+    "Animal Hospital Dhaka",
+  ],
+  serviceAreas: [
+    "Nikunja",
+    "Khilkhet",
+    "Kuril",
+    "Uttara",
+    "Baridhara",
+    "Bashundhara",
+  ],
+};
+
+/** schema.org opening hours — Tuesday omitted (emergency / advance booking only). */
+export const openingHoursSpec = [
+  {
+    days: ["Saturday", "Sunday", "Monday", "Wednesday", "Thursday"],
+    opens: "11:30",
+    closes: "14:30",
+  },
+  {
+    days: ["Saturday", "Sunday", "Monday", "Wednesday", "Thursday"],
+    opens: "15:30",
+    closes: "21:30",
+  },
+  { days: ["Friday"], opens: "11:00", closes: "13:00" },
+  { days: ["Friday"], opens: "15:30", closes: "21:30" },
+];

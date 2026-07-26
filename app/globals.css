@@ -1,23 +1,48 @@
 @import "tailwindcss";
 
-/* Glass morphism + cool depth base */
+/*
+ * Palette sampled from docs/inspiration.jpg.
+ * Every text/background pair below is checked against WCAG AA on --color-canvas.
+ */
 @theme inline {
-  --color-primary: #2dd4bf;
-  --color-primary-foreground: #042f2e;
-  --color-background-light: #e8f4f4;
-  --color-background-dark: #050810;
-  --color-background-elevated: #0a1018;
-  --color-surface: #121b2c;
-  --color-accent: #99f6e4;
+  /* Brand */
+  --color-primary: #1e4142; /* pine ink — buttons, brand, headings (10.1:1 on canvas) */
+  --color-primary-foreground: #fdfbf7;
+  --color-accent: #b04e30; /* terracotta coral — text-safe (4.8:1 on canvas) */
+  --color-accent-soft: #e58668; /* coral — decorative fills only, never text */
+  --color-amber: #f4c471; /* decorative fills */
+  --color-star: #b57a15; /* deep honey — star icons (3.5:1 on surface) */
+  --color-sage: #c1dad4;
+  --color-blush: #f3d7c8;
+
+  /* Surfaces */
+  --color-canvas: #f8f4ef;
+  --color-surface: #fdfbf7;
+  --color-sand: #f1eae0;
+  --color-line: #e7dfd5;
+
+  /* Text */
+  --color-ink: #1e4142; /* headings — 10.1:1 */
+  --color-body: #46595a; /* body copy — 6.6:1 */
+  --color-muted: #5e706f; /* secondary/meta — 4.7:1 */
+  --color-faint: #7c8d8b; /* decorative & large text only — 3.1:1 */
+
   --font-display: var(--font-outfit), ui-sans-serif, sans-serif;
-  --radius-DEFAULT: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /*
+   * Cards, images and panels read from this scale. Buttons, nav pills, avatars
+   * and carousel dots all use rounded-full, so they are unaffected by it.
+   */
+  --radius-DEFAULT: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem; /* overlays only: modal + mobile nav sheet */
   --radius-full: 9999px;
-  --shadow-glass:
-    0 8px 32px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.09);
-  --shadow-glass-lg:
-    0 16px 48px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.1);
+
+  --shadow-soft: 0 2px 8px rgb(30 65 66 / 0.04), 0 12px 32px -12px rgb(30 65 66 / 0.1);
+  --shadow-raised: 0 4px 12px rgb(30 65 66 / 0.05), 0 20px 48px -16px rgb(30 65 66 / 0.16);
 }
 
 /* In-page anchors: offset for floating pill header (~top padding + bar height). */
@@ -25,8 +50,7 @@ html {
   scroll-padding-top: 5.75rem;
   overflow-y: scroll;
   scrollbar-gutter: stable;
-  scrollbar-color: color-mix(in srgb, var(--color-primary) 55%, transparent)
-    rgb(0 0 0 / 0.35);
+  scrollbar-color: var(--color-faint) var(--color-sand);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -39,131 +63,117 @@ body {
   font-family: var(--font-display);
 }
 
-/* Ambient mesh behind content (fixed; no pointer events) */
-.page-mesh {
-  position: fixed;
+/* Ambient organic blobs behind content (fixed; no pointer events) */
+/*
+ * Colour wash. Deliberately `absolute`, not `fixed`: a fixed full-viewport
+ * painted layer forces a repaint every frame and made Chrome drop raster tiles
+ * (content stopped painting) once this ~9700px page scrolled past ~5000px.
+ */
+.page-bg {
+  position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: var(--color-background-dark);
+  background: var(--color-canvas);
 }
 
-.page-mesh::before {
-  content: "";
-  position: absolute;
-  inset: -25%;
-  background:
-    radial-gradient(
-      ellipse 80% 55% at 15% 15%,
-      rgb(45 212 191 / 0.18),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 70% 50% at 85% 20%,
-      rgb(56 189 248 / 0.12),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 60% 45% at 55% 95%,
-      rgb(99 102 241 / 0.1),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 0% 60%,
-      rgb(45 212 191 / 0.08),
-      transparent 50%
-    );
-  filter: blur(72px);
-  transform: scale(1.05);
-}
-
-.page-mesh::after {
+/*
+ * The wash tiles every ~140vh so the colour stays visible down a long page
+ * instead of stretching into nothing. No blur() filter — the radial gradients
+ * are already smooth, and a full-page blur layer is expensive for no gain.
+ */
+.page-bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(5 8 16 / 0.25) 0%,
-    transparent 25%,
-    transparent 75%,
-    rgb(5 8 16 / 0.5) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background-repeat: repeat-y;
+  background-size: 100% 140vh;
+  background-image:
+    radial-gradient(
+      ellipse 70% 30% at 10% 4%,
+      color-mix(in srgb, var(--color-sage) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 26% at 95% 18%,
+      color-mix(in srgb, var(--color-blush) 50%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 65% 24% at 80% 62%,
+      color-mix(in srgb, var(--color-amber) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 24% at 0% 88%,
+      color-mix(in srgb, var(--color-sage) 40%, transparent),
+      transparent 68%
+    );
 }
 
-/* Reusable glass panels */
-.glass-panel {
-  background: rgb(255 255 255 / 0.06);
-  backdrop-filter: blur(32px) saturate(1.25);
-  -webkit-backdrop-filter: blur(32px) saturate(1.25);
-  border: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: var(--shadow-glass);
+/* Cards */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
 }
 
-.glass-panel-strong {
-  background: rgb(12 18 28 / 0.55);
-  backdrop-filter: blur(44px) saturate(1.2);
-  -webkit-backdrop-filter: blur(44px) saturate(1.2);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: var(--shadow-glass-lg);
+.card-raised {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-raised);
 }
 
-/* Nav pill: blur + light tint only (see SiteHeader). */
-.header-frost {
-  background-color: rgb(5 9 16 / 0.45);
-  -webkit-backdrop-filter: blur(48px) saturate(1.1);
-  backdrop-filter: blur(48px) saturate(1.1);
+/* Pine panel — inverted, for emphasis blocks (see EmergencyBanner, featured plan) */
+.card-accent {
+  background: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 80%, black);
+  box-shadow: 0 20px 48px -16px rgb(30 65 66 / 0.35);
+  color: var(--color-primary-foreground);
 }
 
-.glass-panel-primary {
-  background: color-mix(
-    in srgb,
-    var(--color-primary) 32%,
-    rgb(255 255 255 / 0.07)
-  );
-  backdrop-filter: blur(36px) saturate(1.35);
-  -webkit-backdrop-filter: blur(36px) saturate(1.35);
-  border: 1px solid
-    color-mix(in srgb, var(--color-primary) 50%, rgb(255 255 255 / 0.22));
-  box-shadow:
-    0 8px 40px color-mix(in srgb, var(--color-primary) 30%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 0.14);
+/* Nav pill */
+.nav-frost {
+  background-color: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
 }
 
-/* Section bands: subtle frosted stripe over mesh */
-.glass-section {
+/* Section bands over the blob background */
+.band {
   position: relative;
-  background: rgb(255 255 255 / 0.02);
-  backdrop-filter: blur(56px) saturate(1.05);
-  -webkit-backdrop-filter: blur(56px) saturate(1.05);
-  border-top: 1px solid rgb(255 255 255 / 0.07);
+  background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
 }
 
-.glass-section-deep {
+.band-tint {
   position: relative;
-  background: rgb(0 0 0 / 0.22);
-  backdrop-filter: blur(64px) saturate(1.02);
-  -webkit-backdrop-filter: blur(64px) saturate(1.02);
-  border-top: 1px solid rgb(255 255 255 / 0.06);
+  background: color-mix(in srgb, var(--color-sand) 78%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-panel,
-  .glass-panel-strong,
-  .glass-panel-primary,
-  .glass-section,
-  .glass-section-deep {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  /* Header: lighter blur when reduced motion is requested */
-  .header-frost {
-    -webkit-backdrop-filter: blur(12px) saturate(1.05);
-    backdrop-filter: blur(12px) saturate(1.05);
+  .nav-frost {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 }
+
+/* Hand-drawn coral squiggle underline — sits under section headings */
+.squiggle::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.6rem;
+  margin-top: 0.75rem;
+  background-repeat: repeat-x;
+  background-size: 2.25rem 0.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Cpath d='M1 6C4 1.5 8 1.5 11 6s7 4.5 10 0 7-4.5 10 0' fill='none' stroke='%23E58668' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.squiggle-center::after {
+  margin-inline: auto;
+}
+
 
 ::-webkit-scrollbar {
   width: 0.7rem;
@@ -171,17 +181,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgb(0 0 0 / 0.25);
+  background: var(--color-sand);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-primary) 50%, rgb(30 40 55));
+  background: var(--color-faint);
   border-radius: 9999px;
-  border: 2px solid rgb(0 0 0 / 0.2);
+  border: 2px solid var(--color-sand);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-primary) 72%, rgb(30 40 55));
+  background: var(--color-muted);
 }
 
 button:enabled,
@@ -193,20 +203,6 @@ a[href],
 button:disabled,
 [role="button"][aria-disabled="true"] {
   cursor: not-allowed;
-}
-
-.hero-gradient {
-  background: linear-gradient(
-    105deg,
-    rgb(5 8 16 / 0.82) 0%,
-    rgb(10 16 26 / 0.55) 42%,
-    rgb(5 8 16 / 0) 72%
-  );
-}
-
-.text-outline {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
-  color: transparent;
 }
 
 .hide-scrollbar::-webkit-scrollbar {

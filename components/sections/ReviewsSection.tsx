@@ -5,11 +5,14 @@ import { ReviewsCarousel } from "./ReviewsCarousel";
 
 export function ReviewsSection() {
   return (
-    <section className="glass-section py-24 relative" id="reviews">
+    <section className="band py-24 relative" id="reviews">
       <div className="max-w-7xl mx-auto px-6">
-        <FadeUp className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter">
-            Real <span className="text-primary">patient stories</span>
+        <FadeUp className="text-center mb-16 space-y-4">
+          <p className="text-accent text-xs font-black uppercase tracking-[0.4em]">
+            Trusted across Nikunja, Khilkhet & Uttara
+          </p>
+          <h2 className="squiggle squiggle-center text-4xl md:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-ink">
+            What <span className="text-accent">pet parents say</span>
           </h2>
         </FadeUp>
         <ReviewsCarousel reviews={reviews} />

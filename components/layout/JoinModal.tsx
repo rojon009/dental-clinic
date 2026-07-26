@@ -51,14 +51,14 @@ export function JoinModal({ open, onClose }: JoinModalProps) {
           transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
         >
           <motion.div
-            className="absolute inset-0 bg-black/50 backdrop-blur-2xl"
+            className="absolute inset-0 bg-[rgba(20,42,43,0.45)] backdrop-blur-sm"
             initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
           />
           <motion.div
-            className="relative w-full max-w-md rounded-2xl glass-panel-strong border-primary/30 p-6 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.55)]"
+            className="relative w-full max-w-md rounded-3xl bg-surface p-6 shadow-[0_24px_64px_-16px_rgba(30,65,66,0.45)]"
             onClick={(e) => e.stopPropagation()}
             initial={
               reduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 16, scale: 0.98 }
@@ -75,7 +75,7 @@ export function JoinModal({ open, onClose }: JoinModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-lg glass-panel text-white/80 transition-colors hover:border-primary/35 hover:text-white"
+              className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-sand text-primary transition-colors hover:bg-amber"
               aria-label="Close join modal"
             >
               <X className="size-4" />
@@ -84,19 +84,20 @@ export function JoinModal({ open, onClose }: JoinModalProps) {
             <div className="flex flex-col items-center text-center">
               <BrandMark
                 iconClassName="size-12"
-                titleClassName="text-2xl"
+                titleClassName="text-2xl text-ink"
                 wrapClassName="gap-2"
-                iconWrapClassName="p-0"
+                iconWrapClassName="p-2 rounded-2xl bg-sage"
               />
               <h3
                 id="join-modal-title"
-                className="mt-4 text-3xl font-black uppercase tracking-tight text-white"
+                className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink"
               >
-                Let&apos;s book you in
+                Book an appointment
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">
-                Tell us if it&apos;s pain, a second opinion, or a smile upgrade—
-                {site.practiceName} will point you to the right clinician fast.
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                Tell us your pet&apos;s species, age and what&apos;s wrong —{" "}
+                {site.practiceName} will confirm the next available slot. For
+                emergencies, call instead of messaging.
               </p>
             </div>
 
@@ -110,14 +111,14 @@ export function JoinModal({ open, onClose }: JoinModalProps) {
                 >
                   <div className="flex items-center gap-2">
                     <Phone className="size-4" />
-                    Call the desk
+                    Call now
                   </div>
                 </CartoonButton>
               </div>
-              <div className="flex items-center gap-3 py-1 text-white/45">
-                <div className="h-px flex-1 bg-white/15" />
-                <span className="text-xs font-bold tracking-[0.3em]">OR</span>
-                <div className="h-px flex-1 bg-white/15" />
+              <div className="flex items-center gap-3 py-1 text-muted">
+                <div className="h-px flex-1 bg-line" />
+                <span className="text-xs font-bold tracking-[0.3em] text-faint">OR</span>
+                <div className="h-px flex-1 bg-line" />
               </div>
               <div className="flex justify-center">
                 <CartoonButton
@@ -136,8 +137,8 @@ export function JoinModal({ open, onClose }: JoinModalProps) {
                 </CartoonButton>
               </div>
             </div>
-            <p className="mt-4 text-center text-xs leading-relaxed text-white/60">
-              Phone: {contact.phone}
+            <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+              Phone: {contact.phone} · {contact.phoneAlt}
               <br />
               Email: {contact.email}
             </p>

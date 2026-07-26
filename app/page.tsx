@@ -1,13 +1,16 @@
 import dynamic from "next/dynamic";
 
+import { ContactFab } from "@/components/layout/ContactFab";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { ClassScheduleSection } from "@/components/sections/ClassScheduleSection";
 import { FacilitiesSection } from "@/components/sections/FacilitiesSection";
-import { ProfessionalsSection } from "@/components/sections/ProfessionalsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { MembershipSection } from "@/components/sections/MembershipSection";
+import { HoursSection } from "@/components/sections/HoursSection";
+import { PricingSection } from "@/components/sections/PricingSection";
+import { ProfessionalsSection } from "@/components/sections/ProfessionalsSection";
 
 const ReviewsSection = dynamic(
   () => import("@/components/sections/ReviewsSection").then((m) => m.ReviewsSection),
@@ -22,15 +25,18 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <AboutSection />
         <FacilitiesSection />
-        <ClassScheduleSection />
+        <HoursSection />
         <ProfessionalsSection />
-        <MembershipSection />
+        <PricingSection />
         <ReviewsSection />
         <GallerySection />
+        <FaqSection />
         <ContactSection />
       </main>
       <SiteFooter />
+      <ContactFab />
     </>
   );
 }

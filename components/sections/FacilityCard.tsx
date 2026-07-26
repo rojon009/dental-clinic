@@ -1,19 +1,33 @@
 import Image from "next/image";
 import {
-  Shield,
-  Smile,
-  Sparkles,
+  Bath,
+  Microscope,
+  Scissors,
+  Siren,
   Stethoscope,
+  Syringe,
   type LucideIcon,
 } from "lucide-react";
 
 import type { FacilityIconKey } from "@/lib/content";
 
 const facilityIcons: Record<FacilityIconKey, LucideIcon> = {
-  sparkles: Sparkles,
-  shield: Shield,
   stethoscope: Stethoscope,
-  smile: Smile,
+  syringe: Syringe,
+  scissors: Scissors,
+  microscope: Microscope,
+  siren: Siren,
+  bath: Bath,
+};
+
+/** Pastel chip behind each icon, mirroring the "How we help" row in the brief's reference. */
+const iconChip: Record<FacilityIconKey, string> = {
+  stethoscope: "bg-sage",
+  syringe: "bg-blush",
+  scissors: "bg-amber",
+  microscope: "bg-sage",
+  siren: "bg-blush",
+  bath: "bg-amber",
 };
 
 export type FacilityCardProps = {
@@ -31,26 +45,27 @@ export function FacilityCard({
 }: FacilityCardProps) {
   const Icon = facilityIcons[icon];
 
-  const imageMotion =
-    "absolute inset-0 size-full origin-center scale-100 object-cover opacity-70 md:opacity-60 transform-gpu will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:md:group-hover:scale-100 motion-reduce:md:group-hover:opacity-60 md:group-hover:scale-[1.06] md:group-hover:opacity-[0.75]";
-
-  const descriptionMotion =
-    "text-[0.7rem] sm:text-xs text-white/70 md:text-white/60 leading-relaxed opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:md:opacity-100 md:translate-y-1 md:group-hover:translate-y-0";
-
   return (
-    <div className="group relative h-[280px] sm:h-[300px] md:h-[400px] overflow-hidden rounded-xl glass-panel-strong transition-all duration-500 ease-out md:hover:border-primary/40 md:hover:shadow-[0_12px_48px_-8px_rgba(45,212,191,0.18)]">
-      <Image
-        alt={title}
-        className={imageMotion}
-        src={imageSrc}
-        fill
-        sizes="(max-width: 768px) 100vw, 25vw"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent transition-opacity duration-500 ease-out md:from-black md:via-black/20 md:to-transparent md:group-hover:opacity-95" />
-      <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5 md:p-6 space-y-1.5 md:space-y-2">
-        <Icon className="text-primary size-6 md:size-8 shrink-0" strokeWidth={1.75} />
-        <h3 className="text-base sm:text-lg md:text-xl font-black uppercase italic">{title}</h3>
-        <p className={descriptionMotion}>{description}</p>
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl card transition-all duration-300 hover:-translate-y-1 hover:border-accent-soft/50 hover:shadow-[0_16px_44px_-12px_rgba(30,65,66,0.18)] motion-reduce:hover:translate-y-0">
+      <div className="relative h-40 shrink-0 overflow-hidden md:h-44">
+        <Image
+          alt=""
+          src={imageSrc}
+          fill
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
+        <span
+          className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${iconChip[icon]}`}
+        >
+          <Icon className="size-6 text-primary" strokeWidth={1.9} aria-hidden />
+        </span>
+        <h3 className="font-serif text-xl font-semibold tracking-tight text-ink">
+          {title}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted">{description}</p>
       </div>
     </div>
   );

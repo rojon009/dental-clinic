@@ -55,7 +55,7 @@ export function GallerySection() {
       <button
         type="button"
         key={item.src}
-        className="relative shrink-0 overflow-hidden rounded-xl ring-1 ring-white/12 transition-[transform,box-shadow,ring-color] duration-300 hover:z-[1] hover:ring-primary/40 hover:shadow-[0_12px_40px_-8px_rgba(45,212,191,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="relative shrink-0 overflow-hidden rounded-xl ring-1 ring-line transition-[transform,box-shadow,ring-color] duration-300 hover:z-[1] hover:ring-primary/40 hover:shadow-[0_12px_40px_-8px_rgba(30,65,66,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         style={{ width: SLIDE_W, height: SLIDE_H }}
         onClick={() => setLightbox(i)}
         aria-label={`Open gallery: ${item.alt}`}
@@ -68,23 +68,23 @@ export function GallerySection() {
           className="size-full object-cover"
           sizes="(max-width: 640px) 72vw, 280px"
         />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent" />
+        <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-[rgba(30,65,66,0.08)]" />
       </button>
     ));
 
   return (
-    <section className="glass-section-deep py-24 px-6" id="gallery">
+    <section className="band-tint py-24 px-6" id="gallery">
       <div className="max-w-7xl mx-auto">
         <FadeUp className="text-center mb-4 max-w-2xl mx-auto">
-          <p className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">
-            See the clinic
+          <p className="text-accent text-xs font-black uppercase tracking-[0.4em] mb-4">
+            Inside the clinic
           </p>
-          <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter mb-4">
-            Calm <span className="text-primary">spaces</span>
+          <h2 className="squiggle squiggle-center text-4xl md:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-ink mb-4">
+            Our <span className="text-accent">patients</span>
           </h2>
-          <p className="text-white/45 text-sm leading-relaxed">
-            A living tour of our operatories and team areas—scrolls
-            automatically. Tap any image for the full-screen gallery.
+          <p className="text-muted text-sm leading-relaxed">
+            Treatment rooms, the surgery suite, the grooming area — and the
+            animals we look after. Tap any image for the full-screen gallery.
           </p>
         </FadeUp>
 
@@ -138,7 +138,7 @@ export function GallerySection() {
             transition={{ duration: 0.2 }}
           >
             <div
-              className="absolute inset-0 z-0 cursor-pointer bg-black/88 backdrop-blur-2xl"
+              className="absolute inset-0 z-0 cursor-pointer bg-[rgba(20,42,43,0.92)] backdrop-blur-xl"
               aria-hidden
               onClick={close}
             />
@@ -147,7 +147,7 @@ export function GallerySection() {
               <button
                 type="button"
                 aria-label="Close gallery"
-                className="absolute right-4 top-4 z-[110] flex size-11 items-center justify-center rounded-full glass-panel-strong text-white transition-colors hover:border-primary/50 hover:text-primary"
+                className="absolute right-4 top-4 z-[110] flex size-11 items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-amber"
                 onClick={close}
               >
                 <X className="size-5" strokeWidth={2} />
@@ -189,7 +189,7 @@ export function GallerySection() {
                   <button
                     type="button"
                     aria-label="Previous image"
-                    className="absolute left-0 top-1/2 z-[105] flex size-11 -translate-y-1/2 items-center justify-center rounded-full glass-panel-strong text-white transition-colors hover:border-primary/50 hover:text-primary md:left-2"
+                    className="absolute left-0 top-1/2 z-[105] flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-amber md:left-2"
                     onClick={() => go(-1)}
                   >
                     <ChevronLeft className="size-6" strokeWidth={2} />
@@ -197,7 +197,7 @@ export function GallerySection() {
                   <button
                     type="button"
                     aria-label="Next image"
-                    className="absolute right-0 top-1/2 z-[105] flex size-11 -translate-y-1/2 items-center justify-center rounded-full glass-panel-strong text-white transition-colors hover:border-primary/50 hover:text-primary md:right-2"
+                    className="absolute right-0 top-1/2 z-[105] flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-amber md:right-2"
                     onClick={() => go(1)}
                   >
                     <ChevronRight className="size-6" strokeWidth={2} />
@@ -214,14 +214,14 @@ export function GallerySection() {
                       className={`h-2 rounded-full transition-all ${
                         i === lightbox
                           ? "w-8 bg-primary"
-                          : "w-2 bg-white/30 hover:bg-white/50"
+                          : "w-2 bg-sand hover:bg-sand"
                       }`}
                       onClick={() => setLightbox(i)}
                     />
                   ))}
                 </div>
 
-                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">
+                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.25em] text-white/70">
                   {lightbox + 1} / {total}
                 </p>
               </div>

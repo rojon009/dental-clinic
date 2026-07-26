@@ -6,6 +6,7 @@ import { whatsappConversationUrl } from "@/lib/whatsappHref";
 type PricingCardProps = {
   name: string;
   price: string;
+  unit: string;
   variant: PlanVariant;
   badge?: string;
   features: PlanFeature[];
@@ -16,6 +17,7 @@ type PricingCardProps = {
 export function PricingCard({
   name,
   price,
+  unit,
   variant,
   badge,
   features,
@@ -30,25 +32,31 @@ export function PricingCard({
     <div
       className={
         isFeatured
-          ? "glass-panel-primary border-2 border-primary/55 p-10 rounded-2xl flex flex-col h-full relative transform md:-translate-y-4 shadow-[0_20px_50px_-12px_rgba(45,212,191,0.25)]"
-          : "glass-panel p-10 rounded-2xl flex flex-col h-full hover:border-primary/35 transition-all duration-300"
+          ? "card-accent p-8 md:p-10 rounded-2xl flex flex-col h-full relative transform md:-translate-y-4"
+          : "card p-8 md:p-10 rounded-2xl flex flex-col h-full transition-all duration-300 hover:border-accent-soft/50 hover:shadow-[0_16px_44px_-12px_rgba(30,65,66,0.16)]"
       }
     >
       {badge ? (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary/95 backdrop-blur-sm text-primary-foreground text-[10px] font-black uppercase tracking-[0.3em] px-4 py-1.5 rounded-full border border-white/25 shadow-lg shadow-primary/20">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.25em] text-primary shadow-[0_6px_18px_-6px_rgba(30,65,66,0.4)]">
           {badge}
         </div>
       ) : null}
       <div className="mb-8">
         <h3
-          className={`text-lg font-black uppercase tracking-widest mb-2 ${isFeatured ? "text-primary" : ""}`}
+          className={`font-serif text-xl font-semibold tracking-tight mb-2 ${isFeatured ? "text-primary-foreground" : "text-ink"}`}
         >
           {name}
         </h3>
-        <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-black">৳{price}</span>
-          <span className="text-white/40 text-xs uppercase font-bold">
-            / Month
+        <div className="flex items-baseline gap-1.5">
+          <span
+            className={`text-3xl md:text-4xl font-black ${isFeatured ? "text-primary-foreground" : "text-ink"}`}
+          >
+            ৳{price}
+          </span>
+          <span
+            className={`text-xs uppercase font-bold ${isFeatured ? "text-primary-foreground/70" : "text-muted"}`}
+          >
+            {unit}
           </span>
         </div>
       </div>
@@ -65,7 +73,7 @@ export function PricingCard({
               />
             ) : (
               <CircleX
-                className="size-[18px] shrink-0 text-white/50"
+                className={`size-[18px] shrink-0 ${isFeatured ? "text-primary-foreground/50" : "text-faint"}`}
                 strokeWidth={2}
               />
             )}
@@ -96,25 +104,21 @@ export function PricingCard({
 }
 
 function rowClass(feature: PlanFeature, isFeatured: boolean, isPro: boolean) {
-  if (isFeatured) {
-    if (feature.text === "Cosmetic consult credit") return "text-white/70";
-    return "";
-  }
-  if (isPro) return "text-white/70";
-  if (feature.included) return "text-white/70";
-  return "text-white/30";
+  if (isFeatured) return "text-primary-foreground/90";
+  if (isPro || feature.included) return "text-body";
+  return "text-muted";
 }
 
+/** On the pine featured card the tick must be light; elsewhere it is pine on white. */
 function checkIconClass(isFeatured: boolean, isPro: boolean) {
-  if (isFeatured) return "text-primary";
-  if (isPro) return "text-green-500";
-  return "text-green-500";
+  void isPro;
+  return isFeatured ? "text-amber" : "text-primary";
 }
 
 function ctaClass(isFeatured: boolean) {
   if (isFeatured) {
-    return "w-full bg-primary/95 backdrop-blur-sm hover:bg-primary text-primary-foreground py-4 rounded-xl font-black uppercase tracking-widest text-xs border border-white/20 shadow-lg shadow-primary/25 transition-all active:scale-95";
+    return "w-full bg-amber hover:bg-amber/85 text-primary py-4 rounded-full font-black uppercase tracking-widest text-xs transition-all active:scale-95";
   }
-  return "w-full glass-panel border-white/18 hover:border-primary/45 hover:text-primary py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all";
+  return "w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 rounded-full font-black uppercase tracking-widest text-xs transition-all active:scale-95";
 }
 
