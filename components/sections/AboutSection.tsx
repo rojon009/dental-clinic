@@ -8,6 +8,7 @@ import {
   StaggerChild,
 } from "@/components/motion/MotionPrimitives";
 import { about, petsTreated, stats, whyChooseUs } from "@/lib/content";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 export function AboutSection() {
   return (
@@ -114,6 +115,7 @@ export function AboutSection() {
           </Stagger>
         </div>
       </div>
+      <SectionDivider variant="seam" />
     </section>
   );
 }

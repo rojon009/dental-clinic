@@ -490,6 +490,9 @@ export const contact = {
   phoneAlt: "+8801312461122",
   email: "dapetcarebd@gmail.com",
   googleMapsUrl: "https://maps.app.goo.gl/PWCAA4vXQXM5Fwir7",
+  /** Embed pinned to the clinic's own Google Business listing (not an address search). */
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.838200228749!2d90.4180925!3d23.829667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7fb3f6b3e25%3A0xb3778cb95a610168!2sDr.%20Anawar's%20Pet%20Care%20-%20Veterinary%20Clinic!5e1!3m2!1sen!2sbd!4v1785128039029!5m2!1sen!2sbd",
   facebookUrl: "https://www.facebook.com/DrAnawarsPetCare/",
   whatsappPrefillMessage: `Hi ${site.practiceName} — I'd like to book an appointment for my pet. Please share your next available slot. Thanks!`,
   emailSubject: "Appointment request — Dr. Anawar's Pet Care",

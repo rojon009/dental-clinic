@@ -6,6 +6,7 @@ import {
   StaggerChild,
 } from "@/components/motion/MotionPrimitives";
 import { faqs } from "@/lib/content";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 // ponytail: native <details> — no JS, keyboard-accessible and searchable by default.
 export function FaqSection() {
@@ -55,6 +56,7 @@ export function FaqSection() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <SectionDivider variant="curve" tone="band-tint" flip />
     </section>
   );
 }

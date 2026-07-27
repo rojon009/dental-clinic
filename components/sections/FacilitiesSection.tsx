@@ -6,6 +6,7 @@ import {
 import { facilities } from "@/lib/content";
 
 import { FacilityCard } from "./FacilityCard";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 export function FacilitiesSection() {
   return (
@@ -40,6 +41,7 @@ export function FacilitiesSection() {
           ))}
         </Stagger>
       </div>
+      <SectionDivider variant="tilt" tone="band-tint" />
     </section>
   );
 }

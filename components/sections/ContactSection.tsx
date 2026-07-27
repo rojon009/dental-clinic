@@ -14,13 +14,9 @@ import {
   Stagger,
   StaggerChild,
 } from "@/components/motion/MotionPrimitives";
-import { contact } from "@/lib/content";
+import { contact, site } from "@/lib/content";
 import { whatsappConversationUrl } from "@/lib/whatsappHref";
-
-/** Keyless Google Maps embed — no API key, no billing account. */
-const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(
-  contact.address,
-)}&output=embed`;
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 function contactLinks(c: typeof contact) {
   const whatsapp = whatsappConversationUrl(c.whatsappPrefillMessage);
@@ -137,17 +133,18 @@ export function ContactSection() {
           <SideFade className="relative w-full" delay={0.06}>
             <div className="relative h-[300px] overflow-hidden rounded-3xl border border-line shadow-[0_20px_48px_-20px_rgba(30,65,66,0.35)] sm:h-[340px] lg:h-[520px]">
               <iframe
-                title={`Map to ${contact.address}`}
-                src={mapEmbedSrc}
+                title={`Map to ${site.practiceName}, ${contact.address}`}
+                src={contact.mapEmbedUrl}
                 className="absolute inset-0 size-full border-0"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
             </div>
           </SideFade>
         </div>
       </div>
+      <SectionDivider variant="waveLayered" tone="primary" />
     </section>
   );
 }

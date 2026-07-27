@@ -2,6 +2,7 @@ import { FadeUp } from "@/components/motion/MotionPrimitives";
 import { reviews } from "@/lib/content";
 
 import { ReviewsCarousel } from "./ReviewsCarousel";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 export function ReviewsSection() {
   return (
@@ -17,6 +18,7 @@ export function ReviewsSection() {
         </FadeUp>
         <ReviewsCarousel reviews={reviews} />
       </div>
+      <SectionDivider variant="mountain" tone="band-tint" />
     </section>
   );
 }

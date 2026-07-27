@@ -11,6 +11,7 @@ import {
   scheduleRegular,
   type ScheduleSlot,
 } from "@/lib/content";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 function SlotCard({ slot }: { slot: ScheduleSlot }) {
   const Icon = slot.type === "featured" ? Siren : Clock;
@@ -128,6 +129,7 @@ export function HoursSection() {
           </FadeUp>
         </div>
       </div>
+      <SectionDivider variant="blob" tone="band" />
     </section>
   );
 }

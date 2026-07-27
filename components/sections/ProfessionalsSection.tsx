@@ -6,6 +6,7 @@ import {
   StaggerChild,
 } from "@/components/motion/MotionPrimitives";
 import { professionals } from "@/lib/content";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 export function ProfessionalsSection() {
   return (
@@ -69,6 +70,7 @@ export function ProfessionalsSection() {
           ))}
         </Stagger>
       </div>
+      <SectionDivider variant="arch" tone="band-tint" />
     </section>
   );
 }

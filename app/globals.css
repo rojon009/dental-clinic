@@ -140,15 +140,41 @@ body {
   backdrop-filter: blur(20px) saturate(1.4);
 }
 
-/* Section bands over the blob background */
+/*
+ * Section bands over the blob background.
+ * The two band fills live in variables so SectionDivider can paint the exact
+ * same colour as the section it is blending into — one source of truth.
+ */
+:root {
+  --band-bg: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+  --band-tint-bg: color-mix(in srgb, var(--color-sand) 78%, transparent);
+}
+
 .band {
   position: relative;
-  background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+  background: var(--band-bg);
 }
 
 .band-tint {
   position: relative;
-  background: color-mix(in srgb, var(--color-sand) 78%, transparent);
+  background: var(--band-tint-bg);
+}
+
+/* Divider tones — the SVG paths fill with currentColor. */
+.divider-band {
+  color: var(--band-bg);
+}
+
+.divider-band-tint {
+  color: var(--band-tint-bg);
+}
+
+.divider-primary {
+  color: var(--color-primary);
+}
+
+.divider-seam {
+  color: var(--color-line);
 }
 
 @media (prefers-reduced-motion: reduce) {

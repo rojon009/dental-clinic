@@ -10,6 +10,7 @@ import { softEase } from "@/components/motion/variants";
 import { CartoonButton } from "@/components/ui/cartoon-button";
 import { InfiniteSlider } from "@/components/ui/infinite-slider-horizontal";
 import { galleryImages } from "@/lib/content";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 const SLIDE_W = 280;
 const SLIDE_H = 210;
@@ -229,6 +230,7 @@ export function GallerySection() {
           </motion.div>
         ) : null}
       </AnimatePresence>
+      <SectionDivider variant="zigzag" tone="band" />
     </section>
   );
 }

@@ -12,6 +12,7 @@ import { pricingPlans } from "@/lib/content";
 
 import { EmergencyBanner } from "./EmergencyBanner";
 import { PricingCard } from "./PricingCard";
+import { SectionDivider } from "@/components/layout/SectionDivider";
 
 export function PricingSection() {
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
@@ -62,6 +63,7 @@ export function PricingSection() {
         open={isJoinModalOpen}
         onClose={() => setIsJoinModalOpen(false)}
       />
+      <SectionDivider variant="curveInverse" tone="band" />
     </section>
   );
 }
