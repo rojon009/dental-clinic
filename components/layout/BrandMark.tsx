@@ -1,4 +1,4 @@
-import { PawPrint } from "lucide-react";
+import Image from "next/image";
 
 import { site } from "@/lib/content";
 
@@ -11,19 +11,25 @@ type BrandMarkProps = {
 };
 
 export function BrandMark({
-  iconClassName = "size-8",
+  iconClassName = "size-12",
   // Colour comes from the caller so the mark works on cream and on the pine footer.
   titleClassName = "text-xl text-ink",
   wrapClassName = "gap-3",
-  iconWrapClassName = "p-2 rounded-2xl bg-sage",
+  iconWrapClassName = "",
   href,
 }: BrandMarkProps) {
   const inner = (
     <>
       <div
-        className={`${iconWrapClassName} flex items-center justify-center shrink-0 text-primary`}
+        className={`${iconWrapClassName} flex items-center justify-center shrink-0`}
       >
-        <PawPrint className={iconClassName} strokeWidth={2} aria-hidden />
+        <Image
+          src="/logo.png"
+          alt=""
+          width={48}
+          height={48}
+          className={iconClassName}
+        />
       </div>
       <span
         className={`${titleClassName} font-serif font-semibold tracking-tight`}
