@@ -241,7 +241,7 @@ export type HeroSlide = {
 
 export const heroSlides: HeroSlide[] = [
   {
-    src: u("photo-1770836037289-e00e5f351d11"),
+    src: '/assets/slide/slide1.webp',
     alt: "Veterinarian examining a dog on a clinic examination table",
     badgeIcon: "stethoscope",
     badge: "Open 6 days a week",
@@ -254,7 +254,7 @@ export const heroSlides: HeroSlide[] = [
     ctaHref: "tel:+8801723256771",
   },
   {
-    src: u("photo-1770836037275-38b44e4b101f"),
+    src: u("photo-1770836037289-e00e5f351d11"),
     alt: "Veterinarian giving a vaccination injection to a small dog",
     badgeIcon: "syringe",
     badge: "Vaccination & deworming",
