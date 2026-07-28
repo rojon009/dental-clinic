@@ -230,7 +230,7 @@ export function GallerySection() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-      <SectionDivider variant="zigzag" tone="band" />
+      <SectionDivider variant="zigzag" tone="primary" />
     </section>
   );
 }
