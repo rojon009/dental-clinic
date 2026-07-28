@@ -202,7 +202,7 @@ export const professionals: {
     experience:
       "12 years of compassionate, evidence-based care for companion animals — accurate diagnosis, personalised treatment, and surgery you can trust. BVC Reg. No. 4375.",
     expertise: ["Small animal medicine", "Soft tissue surgery", "Preventive care"],
-    imageSrc: u("photo-1645066928295-2506defde470"),
+    imageSrc: "/assets/doctors/dr-anawar.webp",
     imageAlt: "Dr. Md. Anawar Hossain, small animal consultant and surgeon",
   },
   {
@@ -211,7 +211,7 @@ export const professionals: {
     experience:
       "10 years in small animal medicine and surgery, committed to compassionate, high-quality care for every patient that comes through the door. BVC Reg. No. 4673.",
     expertise: ["Small animal medicine", "Surgery", "Emergency care"],
-    imageSrc: u("photo-1678940805950-73f2127f9d4e"),
+    imageSrc: "/assets/doctors/dr-ahsan.webp",
     imageAlt: "Dr. Md. Ahsanul Kabir, small animal consultant and surgeon",
   },
 ];

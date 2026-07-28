@@ -47,10 +47,10 @@ export function SiteHeader() {
           >
             <BrandMark
               href="#top"
-              iconClassName="size-5 sm:size-6"
+              iconClassName="size-7 sm:size-8"
               titleClassName="truncate text-sm text-ink sm:text-base lg:text-lg"
               wrapClassName="gap-2 sm:gap-2.5"
-              iconWrapClassName="p-1.5 sm:p-2 rounded-xl bg-sage"
+              iconWrapClassName=""
             />
           </motion.div>
 
@@ -127,10 +127,10 @@ export function SiteHeader() {
             >
               <div className="mb-4 flex items-center justify-between">
                 <BrandMark
-                  iconClassName="size-5"
+                  iconClassName="size-7"
                   titleClassName="text-base text-ink"
                   wrapClassName="gap-2"
-                  iconWrapClassName="p-1.5 rounded-xl bg-sage"
+                  iconWrapClassName=""
                 />
                 <button
                   type="button"
