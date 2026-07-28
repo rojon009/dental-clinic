@@ -32,14 +32,14 @@ export function ProfessionalsSection() {
         <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
           {professionals.map((pro) => (
             <StaggerChild key={pro.name}>
-                <article className="group h-full flex flex-row sm:flex-col gap-4 rounded-2xl card p-4 md:p-5 transition-all hover:border-accent-soft/50 hover:shadow-[0_12px_40px_-8px_rgba(30,65,66,0.15)]">
-                  <div className="relative h-[100px] w-[100px] shrink-0 overflow-hidden rounded-lg sm:h-44 sm:w-full sm:aspect-[4/3]">
+                <article className="group h-full flex flex-row gap-4 rounded-2xl card p-4 md:p-5 transition-all hover:border-accent-soft/50 hover:shadow-[0_12px_40px_-8px_rgba(30,65,66,0.15)]">
+                  <div className="relative w-2/5 shrink-0 self-stretch overflow-hidden rounded-lg">
                     <Image
                       src={pro.imageSrc}
                       alt={pro.imageAlt}
                       fill
-                      className="origin-top scale-100 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                      sizes="(max-width: 640px) 100px, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 1024px) 40vw, 33vw"
                     />
                   </div>
                   <div className="min-w-0 flex-1 space-y-2">

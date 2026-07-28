@@ -4,7 +4,7 @@ import { contact, navLinks, site } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-primary py-16 px-6 text-primary-foreground">
+    <footer className="relative -mt-px bg-primary py-16 px-6 text-primary-foreground">
       <FadeUp className="max-w-7xl mx-auto flex flex-col items-center gap-8 text-center">
         <BrandMark
           iconClassName="size-12"
