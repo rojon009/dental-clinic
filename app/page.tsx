@@ -25,15 +25,15 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <AboutSection />
+        {/* <AboutSection /> */}
         <FacilitiesSection />
-        <HoursSection />
+        {/* <HoursSection /> */}
         <ProfessionalsSection />
         <PricingSection />
         <ReviewsSection />
         <GallerySection />
-        <FaqSection />
-        <ContactSection />
+        {/* <FaqSection /> */}
+        {/* <ContactSection /> */}
       </main>
       <SiteFooter />
       <ContactFab />

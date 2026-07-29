@@ -23,9 +23,9 @@ export function PricingSection() {
       id="pricing"
     >
       <div className="max-w-7xl mx-auto">
-        <FadeUp className="mb-20">
+        {/* <FadeUp className="mb-20">
           <EmergencyBanner />
-        </FadeUp>
+        </FadeUp> */}
         <FadeUp className="text-center mb-16 space-y-4" delay={0.05}>
           <p className="text-accent text-xs font-black uppercase tracking-[0.4em]">
             No surprises at the counter

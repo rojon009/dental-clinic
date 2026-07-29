@@ -6,14 +6,14 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: "#about", label: "About" },
+  // { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
-  { href: "#hours", label: "Hours" },
+  // { href: "#hours", label: "Hours" },
   { href: "#doctors", label: "Doctors" },
   { href: "#pricing", label: "Pricing" },
   { href: "#reviews", label: "Reviews" },
   { href: "#gallery", label: "Gallery" },
-  { href: "#contact", label: "Contact" },
+  // { href: "#contact", label: "Contact" },
 ] as const;
 
 const u = (id: string) =>
